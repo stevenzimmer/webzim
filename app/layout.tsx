@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Sora, Space_Grotesk, Source_Code_Pro } from "next/font/google";
 import "@/styles/globals.css";
-import { DOMAIN } from "@/lib/constants";
-import Footer from "@/components/layout/footer";
+import { DOMAIN, SITE_ICON_PATH } from "@/lib/constants";
 
 const sora = Sora({
   subsets: ["latin"],
@@ -24,50 +23,21 @@ const sourceCodePro = Source_Code_Pro({
 
 export const metadata: Metadata = {
   metadataBase: new URL(DOMAIN),
-  alternates: {
-    canonical: "/",
-  },
-  title: "Steven Zimmer - Full Stack Engineer for AI, CMS, and SEO",
+  title: "Steven Zimmer | Full-Stack & AI Engineer",
   description:
-    "Steven Zimmer builds fast web products, AI-enabled workflows, CMS platforms, and technical SEO systems with React, Next.js, TypeScript, Sanity, Contentful, HubSpot, and WordPress.",
+    "Steven Zimmer builds web products, AI workflows, and content platforms for teams and small businesses.",
   icons: {
     icon: [
       {
-        url: "/icon.svg",
+        url: SITE_ICON_PATH,
         sizes: "any",
       },
       {
-        url: "/icon.svg",
+        url: SITE_ICON_PATH,
         type: "image/svg+xml",
       },
     ],
-    shortcut: "/icon.svg",
-  },
-  keywords: [
-    "Steven Zimmer",
-    "Full Stack Engineer",
-    "AI Integrations",
-    "Next.js",
-    "React",
-    "TypeScript",
-    "Sanity CMS",
-    "HubSpot CMS",
-    "Contentful",
-    "WordPress",
-    "Technical SEO",
-    "Growth Engineering",
-  ],
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    images: [
-      {
-        url: `/api/og`,
-        width: 1200,
-        height: 630,
-        alt: "Steven Zimmer | Full Stack Engineer for AI, CMS, and SEO",
-      },
-    ],
+    shortcut: SITE_ICON_PATH,
   },
   robots: {
     index: true,
@@ -80,7 +50,7 @@ const structuredData = {
   "@type": "Person",
   name: "Steven Zimmer",
   url: `${DOMAIN}/`,
-  image: `${DOMAIN}/api/og`,
+  image: `${DOMAIN}/steven-zimmer-headshot.jpg`,
   sameAs: [
     "https://github.com/stevenzimmer",
     "https://www.linkedin.com/in/webdevzim/",
@@ -115,7 +85,7 @@ const structuredData = {
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "Work",
-    email: "mailto:stevenzimmer40@gmail.com",
+    email: "stevenzimmer40@gmail.com",
   },
   hasOccupation: {
     "@type": "Occupation",
@@ -160,8 +130,7 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <main id="content">{children}</main>
-        <Footer />
+        {children}
       </body>
     </html>
   );
