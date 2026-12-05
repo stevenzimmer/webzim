@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
-import Tabs from "../app/tabs/page";
+import Tabs from "../app/(demos)/tabs/page";
 
 describe("Tabs page", () => {
   it("uses the tabId query param for the initial tab selection", async () => {

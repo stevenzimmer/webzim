@@ -3,4 +3,5 @@ export const FADE_DOWN_ANIMATION_VARIANTS = {
   show: { opacity: 1, y: 0, transition: { type: "spring" } },
 };
 
-export const DOMAIN = "https://www.webdevzim.com";
+export const DOMAIN = "https://webdevzim.com";
+export const SITE_ICON_PATH = "/icon.svg";

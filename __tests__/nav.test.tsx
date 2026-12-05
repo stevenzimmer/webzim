@@ -1,22 +1,23 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import Nav from "@/components/layout/Nav";
 
 describe("Nav", () => {
-  it("renders the primary navigation links for the home page sections", () => {
-    render(<Nav />);
+  it("links to work, consulting, and contact", () => {
+    render(<Nav editorial />);
 
-    expect(screen.getByRole("link", { name: /steven zimmer/i })).toBeDefined();
-    expect(screen.getByRole("navigation", { name: /primary/i })).toBeDefined();
     expect(
-      screen.getByRole("link", { name: "Work" }).getAttribute("href"),
-    ).toBe("/#work");
-    expect(
-      screen.getByRole("link", { name: "Projects" }).getAttribute("href"),
-    ).toBe("/#projects");
-    expect(
-      screen.getByRole("link", { name: "Contact" }).getAttribute("href"),
-    ).toBe("/#contact");
+      screen.getByRole("link", { name: "Steven Zimmer" }).getAttribute("href"),
+    ).toBe("/");
+
+    const nav = within(screen.getByRole("navigation", { name: "Primary" }));
+    for (const [name, href] of [
+      ["Work", "/work"],
+      ["AI Consulting", "/ai-consulting"],
+      ["Contact", "/#contact"],
+    ]) {
+      expect(nav.getByRole("link", { name }).getAttribute("href")).toBe(href);
+    }
   });
 });

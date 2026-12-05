@@ -7,73 +7,85 @@ import { useState } from "react";
 
 import { cn } from "@/lib/utils";
 
-type MobileNavItem = {
-  href: string;
-  label: string;
-};
-
 type MobileNavProps = {
-  items: readonly MobileNavItem[];
+  items: readonly {
+    href: string;
+    label: string;
+    current?: "page" | "location";
+    isAnchor: boolean;
+  }[];
+  editorial: boolean;
 };
 
-export default function MobileNav({ items }: MobileNavProps) {
+const iconButton =
+  "inline-flex size-11 shrink-0 items-center justify-center rounded-md border";
+
+export default function MobileNav({ items, editorial }: MobileNavProps) {
   const [open, setOpen] = useState(false);
+  const buttonColor = editorial
+    ? "border-[#cccbd1] text-[#21231c] hover:bg-[#ebecef]"
+    : "border-slate-700 bg-slate-900/80 text-slate-100 hover:border-slate-500";
 
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
       <Dialog.Trigger
-        className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-700 bg-slate-900/80 text-slate-100 shadow-lg shadow-slate-950/30 transition hover:border-slate-500 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 md:hidden"
+        className={cn(iconButton, buttonColor, "md:hidden")}
         aria-label="Open navigation menu"
       >
-        <Menu className="h-5 w-5" aria-hidden="true" />
+        <Menu className="size-5" aria-hidden="true" />
       </Dialog.Trigger>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm md:hidden" />
-        <Dialog.Content className="fixed bottom-0 right-0 top-0 z-50 flex w-[min(20rem,calc(100vw-2rem))] flex-col border-l border-slate-800 bg-slate-950 px-6 py-5 shadow-2xl shadow-slate-950/60 outline-none md:hidden">
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <Dialog.Title className="font-display text-lg font-semibold text-slate-100">
-                Steven Zimmer
-              </Dialog.Title>
-              <Dialog.Description className="mt-1 text-sm text-slate-400">
-                Full-stack engineering, AI workflows, CMS platforms, and SEO.
-              </Dialog.Description>
-            </div>
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-slate-950/60 md:hidden" />
+        <Dialog.Content
+          className={cn(
+            "fixed inset-y-0 right-0 z-50 flex w-[min(20rem,calc(100vw-2rem))] flex-col overflow-y-auto border-l px-6 py-5 shadow-2xl md:hidden",
+            editorial
+              ? "portfolio-drawer border-[#d9d7cc] bg-[#f8f7f1] text-[#21231c]"
+              : "border-slate-800 bg-slate-950 text-slate-100",
+          )}
+          aria-describedby={undefined}
+        >
+          <div className="flex items-center justify-between gap-4">
+            <Dialog.Title className="text-lg font-semibold">
+              Navigation
+            </Dialog.Title>
             <Dialog.Close
-              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-slate-800 bg-slate-900/80 text-slate-100 transition hover:border-slate-600 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+              className={cn(iconButton, buttonColor)}
               aria-label="Close navigation menu"
             >
-              <X className="h-5 w-5" aria-hidden="true" />
+              <X className="size-5" aria-hidden="true" />
             </Dialog.Close>
           </div>
 
-          <nav aria-label="Mobile primary" className="mt-10">
+          <nav aria-label="Mobile primary" className="mt-8">
             <ul className="space-y-2">
-              {items.map(({ href, label }) => (
-                <li key={href}>
-                  <Dialog.Close asChild>
-                    <Link
-                      href={href}
-                      className={cn(
-                        "flex items-center justify-between rounded-lg border border-transparent px-4 py-3 font-display text-lg font-semibold text-slate-100 transition hover:border-slate-800 hover:bg-slate-900/80",
-                        label === "Contact" &&
-                          "border-sky-400/40 bg-sky-500/10 text-sky-100",
-                      )}
-                    >
-                      {label}
-                    </Link>
-                  </Dialog.Close>
-                </li>
-              ))}
+              {items.map(({ href, label, current, isAnchor }) => {
+                const NavLink = isAnchor ? "a" : Link;
+                return (
+                  <li key={href}>
+                    <Dialog.Close asChild>
+                      <NavLink
+                        href={href}
+                        aria-current={current}
+                        className={cn(
+                          "block rounded-md px-3 py-3 text-lg font-semibold",
+                          editorial
+                            ? "hover:bg-[#ebecef] hover:text-[#2343c2]"
+                            : "hover:bg-slate-900/80",
+                          current &&
+                            (editorial
+                              ? "bg-[#e9edf9] text-[#2343c2]"
+                              : "bg-slate-800 text-sky-200"),
+                        )}
+                      >
+                        {label}
+                      </NavLink>
+                    </Dialog.Close>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
-
-          <div className="mt-auto border-t border-slate-800 pt-5">
-            <p className="text-sm text-slate-400">
-              Building discoverable, maintainable web platforms for product and
-              go-to-market teams.
-            </p>
-          </div>
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>

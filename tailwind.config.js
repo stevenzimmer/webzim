@@ -47,10 +47,10 @@ module.exports = {
         },
       },
       fontFamily: {
-        sans: ["var(--font-sora)", ...fontFamily.sans],
-        display: ["var(--font-grotesk)", ...fontFamily.sans],
-        code: "var(--font-code)",
-        grotesk: "var(--font-grotesk)",
+        sans: ["var(--font-sora, ui-sans-serif)", ...fontFamily.sans],
+        display: ["var(--font-grotesk, ui-sans-serif)", ...fontFamily.sans],
+        code: "var(--font-code, monospace)",
+        grotesk: "var(--font-grotesk, sans-serif)",
       },
       spacing: {
         0.25: "0.0625rem",
