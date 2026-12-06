@@ -140,31 +140,48 @@ export function ArticleSections({
 }) {
   return (
     <div className="space-y-9">
-      {sections.map(({ title, paragraphs, image }) => (
-        <section key={title}>
-          <div className="article-column">
-            <h2 className="portfolio-subtitle">{title}</h2>
-            {paragraphs.map((paragraph) => (
-              <p
-                className="mt-3 text-base leading-8 text-[#43473d]"
-                key={paragraph}
+      {sections.map(({ title, paragraphs, image }) => {
+        const portrait = image && image.height > image.width;
+
+        return (
+          <section key={title}>
+            <div className="article-column">
+              <h2 className="portfolio-subtitle">{title}</h2>
+              {paragraphs.map((paragraph) => (
+                <p
+                  className="mt-3 text-base leading-8 text-[#43473d]"
+                  key={paragraph}
+                >
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+            {image && (
+              <figure
+                className={
+                  portrait
+                    ? "mx-auto mt-6 max-w-[420px]"
+                    : "mx-auto mt-6 max-w-[980px]"
+                }
               >
-                {paragraph}
-              </p>
-            ))}
-          </div>
-          {image && (
-            <figure className="mx-auto mt-6 max-w-[980px]">
-              <a className="block rounded-xl" href={image.src}>
-                <ProjectFrame image={image} />
-              </a>
-              <figcaption className="mt-3 text-sm text-[#51564b]">
-                {image.caption}
-              </figcaption>
-            </figure>
-          )}
-        </section>
-      ))}
+                <a className="block rounded-xl" href={image.src}>
+                  <ProjectFrame
+                    image={image}
+                    sizes={
+                      portrait
+                        ? "(min-width: 460px) 420px, calc(100vw - 40px)"
+                        : undefined
+                    }
+                  />
+                </a>
+                <figcaption className="mt-3 text-sm text-[#51564b]">
+                  {image.caption}
+                </figcaption>
+              </figure>
+            )}
+          </section>
+        );
+      })}
     </div>
   );
 }

@@ -37,7 +37,7 @@ export const caseStudies: CaseStudy[] = [
     seoTitle: "Salted Focaccia Custom Ecommerce Website Case Study",
     category: "Local commerce · Rocklin, Placer County",
     summary:
-      "I partnered with a Placer County bakery to build a custom storefront with self-managed content, Friday pickup ordering, and automated customer emails.",
+      "I helped a Rocklin bakery launch online ordering with a storefront, menu, and pickup calendar the owner can manage herself.",
     stack: [
       "Next.js",
       "Sanity",
@@ -69,10 +69,16 @@ export const caseStudies: CaseStudy[] = [
     },
     sections: [
       {
+        title: "What changed at launch",
+        paragraphs: [
+          "Salted Focaccia can take paid pickup orders through its own website. The owner can update the menu and change pickup dates without a code change. When we added December 15 and 24 as holiday pickups, she tested both dates herself before sharing the storefront more widely.",
+        ],
+      },
+      {
         title: "Translate the bakery’s brand into a storefront",
         paragraphs: [
           "Salted Focaccia makes small-batch sourdough focaccia and artisan bread for local pickup in Rocklin. The owner had already established a warm visual identity and a playful voice. I carried that into a browser prototype so we could review navigation, product presentation, and the cart while the design was still easy to change.",
-          "We used a shared spreadsheet to track feedback, revisions, and bugs. I used ChatGPT and Codex for planning, implementation, and testing across the build, and I reviewed their output against the owner’s feedback and the bakery’s ordering rules.",
+          "We used a shared spreadsheet to track feedback, revisions, and bugs. I used ChatGPT and Codex to plan the build, help implement it, and develop test cases. The owner’s feedback and the bakery’s ordering rules were the checks on their output.",
         ],
       },
       {
@@ -90,23 +96,30 @@ export const caseStudies: CaseStudy[] = [
         },
       },
       {
-        title: "Build checkout around Friday pickup",
+        title: "Build checkout around the bakery’s pickup schedule",
         paragraphs: [
-          "Customers can pick a flavor, size, and quantity, build a bag, and select one Friday pickup date for the whole order. I moved from manually opening each Friday to a standing schedule that closes at the order cutoff, with blackout dates the bakery can publish in Sanity.",
-          "Sanity owns the published catalog and pickup exceptions. The checkout server rechecks the active products, prices, cutoff, and blackout dates before starting Stripe Checkout. Neon Postgres stores the order and payment state. I verified the full path with a Stripe sandbox payment, a verified payment event, and a confirmed order in Postgres.",
+          "Fridays are open by default, but the owner can publish an extra pickup date or close one in Sanity without a redeploy. Customers choose one pickup date for the whole bag, and the site automatically updates the next order deadline. Orders close two calendar days before pickup at 11:59 p.m. Pacific.",
+          "Before sending customers to Stripe, checkout rechecks the latest menu, prices, and cutoff. If a date has closed, customers can choose another one without losing their bag. In a separate sandbox test, I completed Stripe Checkout, verified the payment event, and confirmed the paid order in Postgres.",
         ],
+        image: {
+          src: "/work/salted-pickup-calendar.webp",
+          alt: "December 2026 pickup calendar with Tuesday the 15th selected, Thursday the 24th available, and the December 13 ordering deadline shown",
+          width: 1170,
+          height: 1734,
+          caption:
+            "The calendar shows the added holiday pickups and the ordering deadline for the selected date.",
+        },
       },
       {
         title: "Automate the follow-up",
         paragraphs: [
-          "I built branded order confirmations and Friday pickup reminder emails with React Email and Resend. A separate special-order form saves requests for the bakery to review and quote before payment, so requests outside the standard pickup schedule reach the owner with the details needed to follow up.",
+          "I built branded order confirmations and pickup-day reminders for confirmed orders, including orders on extra pickup dates, using React Email and Resend. A separate special-order form saves requests for the bakery to review and quote before payment, so requests outside the standard pickup schedule reach the owner with the details needed to follow up.",
         ],
       },
       {
         title: "Prepare the site for local discovery",
         paragraphs: [
           "I prepared page titles, descriptions, canonical URLs, and sitemap rules for the production domain. The site’s copy makes the Rocklin pickup location clear for customers in Roseville, Lincoln, and elsewhere in Placer County. I also added product and recipe structured data for eligible published content.",
-          "The storefront is now live at saltedfocaccia.com. The owner can manage routine updates in Sanity, and customers can browse the bakery’s menu and choose a Friday pickup date.",
         ],
       },
     ],

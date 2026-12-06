@@ -4,7 +4,7 @@ const cases = [
   {
     title: "Salted Focaccia",
     casePath: "/work/salted-focaccia",
-    section: "Build checkout around Friday pickup",
+    section: "Build checkout around the bakery’s pickup schedule",
     legacyPath: "/blog/building-salted-focaccia-with-ai-agents",
     storefront: {
       label: "Visit Salted Focaccia",
