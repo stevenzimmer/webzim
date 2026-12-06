@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Sora, Space_Grotesk, Source_Code_Pro } from "next/font/google";
 import "@/styles/globals.css";
 import { DOMAIN, SITE_ICON_PATH } from "@/lib/constants";
+import { PortfolioAnalytics } from "@/components/portfolio/analytics";
+import { portfolioGa4Id } from "@/lib/portfolio-analytics";
 
 const sora = Sora({
   subsets: ["latin"],
@@ -131,6 +133,12 @@ export default function RootLayout({
           Skip to content
         </a>
         {children}
+        <PortfolioAnalytics
+          measurementId={portfolioGa4Id(
+            process.env.VERCEL_ENV,
+            process.env.NEXT_PUBLIC_GA4_MEASUREMENT_ID,
+          )}
+        />
       </body>
     </html>
   );
